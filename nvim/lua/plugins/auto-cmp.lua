@@ -33,7 +33,7 @@ return {
             cmp.complete() -- open autocomplete menu
           end
         end, { "i", "s" }),
-        ["<CR>"] = cmp.mapping.confirm({ select = true, behaviour = cmp.ConfirmBehavior.Replace }), -- Accept item (pay attention to 'select', if it's set to true, then
+        ["<CR>"] = cmp.mapping.confirm({ select = false, behaviour = cmp.ConfirmBehavior.Replace }), -- Accept item (pay attention to 'select', if it's set to true, then
         -- even if i dont explicitly type <Tab> to select an item from popup menu, it will select and accept the first item anyway)
         -- cmp.ConfirmBehavior.Replace works like this:
         -- if I have an old variable like twilight_spa, and I place cursor after twilight, select twilight_sparkle from the menu, and confirm, 
