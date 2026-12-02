@@ -1,0 +1,4 @@
+this folder is empty on github repo since parsers
+for treesitter are os specific and get outdated
+with time. I am better off recompiling parsers
+for every new install
