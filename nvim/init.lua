@@ -32,7 +32,7 @@ vim.opt.softtabstop = -1    -- softtabstop will use shiftwidth if set to -1, thi
 -- , instead it will be ****|
 -- --------------------------------------------------------------------------------------
 -- enable severity_sort so errors are the first things to display, even if warnings were received faster (for lsp)
-vim.diagnostic.config({ severity_sort = true })
+vim.diagnostic.config({ severity_sort = true, virtual_text = true })
 -- scheduling the synchronisation between OS clipboard and nvim for faster startup time
 vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 -- make sure i have signcolumn always on, so lsp won't indent my whole screen when it wants to show me an E or W or whatever symbol on the left when

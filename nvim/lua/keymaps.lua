@@ -14,4 +14,13 @@ keymap('n', '<leader>la', '<cmd>Lazy home<cr>', { desc = 'Open Lazy UI' })
 keymap('t', '<esc><esc>', [[<C-\><C-n>]], { desc = 'Switch to normal mode from terminal mode' })
 keymap('n', '<leader>aa', '<cmd>Alpha<cr>', { desc = 'Go to home page(alpha header)' })
 
+-- Keymaps for managing tabs
+keymap('n', '<leader>tnn', '<cmd>tabnew<cr>', { desc = 'Create a new tab' } )
+keymap('n', '<leader>tn', '<cmd>tabnext<cr>', { desc = 'Go to next tab' } )
+keymap('n', '<leader>tp', '<cmd>tabprevious<cr>', { desc = 'Go to previous tab' } )
+keymap('n', '<leader>tc', '<cmd>tabclose<cr>', { desc = 'Close current tab' } )
+
+-- real quality of life, bro
+keymap('n', '<leader>q', '<cmd>q<cr>', { desc = 'Quit' } )
+
 -- Many many keymaps are located in \plugins\*.lua files. I do that to separate every single plugin, just like with autocmds, so everything is modular.

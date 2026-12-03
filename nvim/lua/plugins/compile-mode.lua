@@ -11,9 +11,16 @@ return {
     -- in compilation output, add:
     { "m00qek/baleia.nvim" },
   },
+  keys = {
+    { "<leader>cc", "<cmd>Compile<cr>", desc = "Compile" },
+    { "<leader>rc", "<cmd>Recompile<cr>", desc = "Recompile" },
+  },
   config = function()
     ---@type CompileModeOpts
     vim.g.compile_mode = {
+        default_command = function ()
+          return ""
+        end,
         -- if you use something like `nvim-cmp` or `blink.cmp` for completion,
         -- set this to fix tab completion in command mode:
         input_word_completion = true,
