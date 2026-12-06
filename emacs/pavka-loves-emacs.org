@@ -142,6 +142,60 @@ EMMS - Pain in the ass on Microslop's Windows!
 #+begin_src emacs-lisp
   (use-package magit)
 #+end_src
+** Rainbow-mode + colorful-mode
+*** Rainbow-mode*
+/DISABLED/
+Adds rainbow-mode which once enabled shows the colors of all the hex
+codes I have (for example, #ffffff will have white on it)
+#+begin_src emacs-lisp :patch no
+  (use-package rainbow-mode)
+#+end_src
+*** Colorful-mode
+I think it is a better version of rainbow-mode because if
+I click on a color it lets me tweak it!
+#+begin_src emacs-lisp
+  (use-package colorful-mode)
+#+end_src
+** Multi-cursor
+Cool thing!
+#+begin_src emacs-lisp
+  (use-package multiple-cursors
+    :bind (("C->"           . mc/mark-next-like-this)
+  	 ("C-<"           . mc/mark-previous-like-this)
+  	 ("C-c C-<"       . mc/mark-all-like-this)
+  	 ("C-S-c C-S-c"   . mc/edit-lines)))
+
+#+end_src
+** Ready-player-mode
+In Dired, try to open a media file and it will play. On windows it won't. Wait, it does. Holy shit.
+#+begin_src emacs-lisp
+  (use-package ready-player
+    :config
+    (ready-player-mode 1))
+
+#+end_src
+** Games!
+How can one live without games?
+**** Typit
+A cool game about typing text
+#+begin_src emacs-lisp
+  (use-package typit)
+#+end_src
+**** 2048-game
+Another time-killing game
+#+begin_src emacs-lisp
+  (use-package 2048-game)
+#+end_src
+** Simply cool things
+*** Snow!
+It is snowing! When is Winter Wrap Up?
+#+begin_src emacs-lisp
+  (use-package snow)
+#+end_src
+*** Fireplace!
+#+begin_src emacs-lisp
+  (use-package fireplace)
+#+end_src 
 * Org stuff!
 ** Org config
 #+begin_src emacs-lisp
@@ -206,3 +260,77 @@ EMMS - Pain in the ass on Microslop's Windows!
   (keymap-global-set "C-c a" #'pavka/launch-app)
   
 #+end_src
+
+* Emacs things I need
+** Core stuff
+Main set of things I use in Emacs (I write it to never forget them)
+*** EWW
+Doesn't have /js/ bullshit
+*** Elfeed
+Read articles and stuff
+*** Agenda
+Org's /TODOs/ are too fucking useful with all scheduling and deadlining
+*** EMMS
+Music Music Music. Cool music player! I just select
+files in Dired and I can play them in EMMS!
+I can even paste urls into it!
+*** Mails
+I will mention that I can use Emacs for emails but uhhh I don't know.
+Who needs emails?
+*** Calc and quick-calc
+Quick-calc for quick math and Calc for cool shit.
+Holy shit, it can even convert things from miles to kilometers and moer!
+*** Calendar and World-Clock
+Check dates and current time in different places of Earth
+*** GPG stuff
+I can use gpg via emacs!
+*** Artist mode
+Artist-mode for drawing! boxes, arrows, tables,
+all the things I would ever need to visualize, artist-mode is
+here to help me with that
+*** Hex reading
+I guess hexl-mode is good
+*** Org timer
+**** org-timer-set-timer
+org-timer-set-timer is just easy to use and thats it.
+prompts for minutes or other format and then just ticks down.
+and even does the popup when timer is over.
+**** org-timer-start
+let's me have a stopwatch
+*** Image-dired
+view images in dired, I didnt know that was a thing.
+*** list-color-display
+look for some colors
+*** Colorful-mode
+let's me see the color of hexes like #ff00ff
+*** json-pretty-print-buffer
+A function to format a json in a pretty way!
+*** count-words/count-words-region
+A handy function to count words
+*** insert-char
+Insert a unicode character. For example, λ.
+*** dictionary-search
+Doesn't know what an English word mean?
+Just use this function in Emacs and learn
+new things!
+*** morse-region/unmorse-region
+Fucking morse code translator in Emacs!
+*** ediff-directories
+Look diff between two directories!
+*** zone
+Evil ass function
+*** bookmare-set/bookmark-jump
+Cool as fuck if you think of it
+*** org-capture
+Just randomly capture a random thought. Great thing.
+*** tramp-dired-find-file-with-sudo
+or just do C-x C-f and type /sudo::
+it will prompt you for the password and let you
+open a file with sudo priveligiumomusum. To edit
+some system-wide file or something. No need
+for separate thing
+*** animate-birthday-present
+a?
+** Games
+*** TODO
+
