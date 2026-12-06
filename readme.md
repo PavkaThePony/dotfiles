@@ -5,4 +5,6 @@
 - nushell
 - emacs
 
-I use symlinking to make it work from one directory. No automatic script yet though.
+I use symlinking to make it work from one directory.
+I have one for gnu linux and i am too lazy to write one
+for windows, but for emacs it is there
