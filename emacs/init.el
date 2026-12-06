@@ -8,7 +8,7 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(emms evil evil-collection fireplace orderless rust-mode snow snow.el
+   '(emms evil evil-collection fireplace orderless rust-mode snow
 	  typit vertico)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
