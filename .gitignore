@@ -1,3 +1,9 @@
 nushell/history.txt
+# Ignore parsers because they are OS-specific
 nvim/parser/*
 !nvim/parser/note.txt
+
+# For Emacs, ignore everything except those two files
+emacs/*
+!emacs/init.el
+!emacs/pavka-loves-emacs.org

@@ -1,0 +1,196 @@
+#+TITLE: Pavka's GNU Emacs Configuration
+#+STARTUP: overview
+Thanks to Richard for creating this thing,
+and everypony who has ever contributed to it!
+This is my personal config for this beautiful program.
+
+* CORE STUFF
+** Modern Elisp
+Since emacs fades some old ass not so well designed features,
+it keeps them by default for backwards compatability.
+To use newer thing, I must include this
+#+begin_src emacs-lisp
+  ;;; pavka-loves-emacs.el --- Real Config for Emacs -*- lexical-binding: t; -*-
+#+end_src
+** Remove menus, scrollbar, initial about-emacs page, etc.
+#+begin_src emacs-lisp
+  (menu-bar-mode -1)
+  (tool-bar-mode -1)
+  (scroll-bar-mode -1)
+  (setq inhibit-startup-screen t)
+#+end_src
+
+** A historical relic from old config, exists just to be here.
+#+begin_src emacs-lisp :tangle no
+  (setq pavkas/elisp-dir (expand-file-name "elisp" user-emacs-directory))
+  (add-to-list 'load-path pavkas/elisp-dir)
+#+end_src
+
+** QoL
+#+begin_src emacs-lisp
+  (delete-selection-mode 1)
+
+  (global-display-line-numbers-mode 1)
+  (setq display-line-numbers-type 'relative)
+  
+  (recentf-mode 1)
+  (savehist-mode 1)
+
+  (set-face-attribute 'default nil :height 160)
+  (set-face-attribute 'mode-line nil :height 160)
+
+  (windmove-default-keybindings 'meta) ; move from window to window using M-arrow keys
+
+  ;; who needs backups when you have git
+  (setq make-backup-files nil)
+
+  (setq dired-listing-switches "-al --group-directories-first")
+
+  (which-key-mode 1) ; must have, bro
+#+end_src
+
+** Theme
+#+begin_src emacs-lisp
+  (load-theme 'modus-vivendi-tinted t ) ; this reminds me of twilight sparkle ... :)
+#+end_src
+
+* Pavkages
+** Enable le MELPA!!!
+#+begin_src emacs-lisp
+  (require 'package)
+  (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
+  (package-initialize)
+  (setq use-package-always-ensure t)
+#+end_src
+** Vertico
+#+begin_src emacs-lisp
+  (use-package vertico
+    :init (vertico-mode 1))
+#+end_src
+** Orderless
+#+begin_src emacs-lisp
+  (use-package orderless
+    :config
+  (setq completion-styles '(orderless basic)))
+#+end_src
+** EMMS
+EMMS - Pain in the ass on Microslop's Windows!
+#+begin_src emacs-lisp
+  (defvar pavka/win32-mpv-volume 60
+    "WINDOWS-SPECIFIC: Default volume level (0-100) passed to mpv.")
+
+  (defun pavka/win32-set-mpv-volume (vol)
+    "Helper func: set `pavka/win32-mpv-volume' to VOL and update simple-mpv params" ; Fuck microsoft
+    (interactive "nVolume (0-100): ")
+    (setq pavka/win32-mpv-volume vol)
+    (setq emms-player-simple-mpv-parameters
+  	(list "--no-video" "--really-quiet" (format "--volume=%d" pavka/win32-mpv-volume)))
+    (message "mpv volume set to %d%% (applies on next track)" pavka/win32-mpv-volume))
+
+  (use-package emms
+    :config
+    (require 'emms-setup)
+    (emms-all)
+    (setq emms-player-list '(emms-player-mpv))
+    (setq emms-source-file-default-directory
+  	(if (eq system-type 'windows-nt)
+  	    "C:/Users/Pavka/emms-music/"
+            "~/Music/"))
+    (when (eq system-type 'windows-nt)
+      (add-to-list 'exec-path "C:/Users/Pavka/mpv/")
+      (define-emms-simple-player simple-mpv '(file url)
+  			       (emms-player-simple-regexp "mp3" "flac" "ogg" "wav" "m4a" "opus")
+  			       "mpv")
+      (pavka/win32-set-mpv-volume pavka/win32-mpv-volume)
+      (setq emms-player-list '(emms-player-simple-mpv))))
+  ;; EMMS SETUP END
+
+#+end_src
+** Evil setup
+/DISABLED/
+#+begin_src emacs-lisp
+  (use-package evil
+    :init
+    (setq evil-want-integration t)
+    (setq evil-want-C-u-scroll t)
+    (setq evil-want-keybinding nil)
+    :config
+    (evil-mode 0))
+
+  (use-package evil-collection
+    :after evil
+    :config (evil-collection-init))
+
+#+end_src
+** Elfeed
+#+begin_src emacs-lisp
+  (use-package elfeed
+    :custom
+    (elfeed-feeds
+     '(("https://www.equestriadaily.com/feeds/posts/default?alt=rss" mlp eqd))))
+
+#+end_src
+* Org stuff!
+** Org config
+#+begin_src emacs-lisp
+  (setq org-startup-indented t)
+  (setq org-hide-emphasis-markers t)
+  (setq org-log-done 'time)
+  (setq org-todo-keywords '((sequence "TODO(t)" "WAIT(w)" "|" "DONE(d)" "CANCELED(c)")))
+
+  (setq org-directory (if (eq system-type 'windows-nt)
+  			"C:/Users/Pavka/org-notes/"
+  		      "~/org-notes/"))
+  (setq org-agenda-files (list org-directory))
+  
+#+end_src
+* Wowser config?
+** Basic config
+#+begin_src emacs-lisp
+  (setq eww-search-prefix "https://duckduckgo.com")
+
+  (featurep 'widget-internal)
+
+#+end_src
+* Custom functions
+** function for launching programs
+#+begin_src emacs-lisp
+  (defun pavka/launch-app ()
+    "Pick an application from list and run it"
+    (interactive)
+    (let* ((apps (if (eq system-type 'windows-nt)
+  		   '(("Wezterm" . "wezterm.exe")
+  		     ("Steam" . "start steam:")
+  		     ("Discord" . "start discord:"))
+  		 '(("Wezterm" . "wezterm")
+  		   ("Firefox" . "firefox")
+  		   ("Steam" . "steam"))))
+  	 (choice (completing-read "Launch app: " apps nil t))
+  	 (cmd (cdr (assoc choice apps))))
+      (start-process-shell-command choice nil cmd)))
+
+#+end_src
+** function for opening a website?
+#+begin_src emacs-lisp
+  (defun pavka/open-website ()
+    "Pick a website from list and open it in system's default browser"
+    (interactive)
+    (let* ((websites (if (eq system-type 'windows-nt)
+  		       '(("Derpibooru" . "start https://derpibooru.org/")
+  			 ("Fimfiction" . "start https://www.fimfiction.net/")
+  			 ("YouTube" . "start https://www.youtube.com/")
+  			 ("DuckDuckGo" . "start https://duckduckgo.com/")
+  			 ("Google" . "start https://www.google.com/"))
+  		     '(("Null" . "null"))))
+  	 (choice (completing-read "Open website: " websites nil t))
+  	 (cmd (cdr (assoc choice websites))))
+      (start-process-shell-command choice nil cmd)))
+
+#+end_src
+* Keymaps
+** random ass keymaps
+#+begin_src emacs-lisp
+  (keymap-global-set "C-x C-r" #'recentf-open)
+  (keymap-global-set "C-c a" #'pavka/launch-app)
+  
+#+end_src
