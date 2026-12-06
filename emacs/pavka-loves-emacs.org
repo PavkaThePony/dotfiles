@@ -175,18 +175,6 @@ In Dired, try to open a media file and it will play. On windows it won't. Wait, 
 
 #+end_src
 
-** Bluetooth
-Use it like bluetoothctl
-#+begin_src emacs-lisp
-  (use-package bluetooth)
-#+end_src
-** ENWC
-Frontend for using NetworkManager
-#+begin_src emacs-lisp
-  (use-package enwc
-    :custom
-    (enwc-default-backend 'nm))
-#+end_src
 ** Games!
 How can one live without games?
 **** Typit
