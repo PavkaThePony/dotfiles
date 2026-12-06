@@ -12,6 +12,14 @@ To use newer thing, I must include this
 #+begin_src emacs-lisp
   ;;; pavka-loves-emacs.el --- Real Config for Emacs -*- lexical-binding: t; -*-
 #+end_src
+** UTF-8
+enforcing utf-8 everywhere
+#+begin_src emacs-lisp
+  (set-language-environment "UTF-8")
+  (prefer-coding-system 'utf-8)
+  (set-default-coding-systems 'utf-8)
+  
+#+end_src
 ** Remove menus, scrollbar, initial about-emacs page, etc.
 #+begin_src emacs-lisp
   (menu-bar-mode -1)
@@ -129,6 +137,10 @@ EMMS - Pain in the ass on Microslop's Windows!
     (elfeed-feeds
      '(("https://www.equestriadaily.com/feeds/posts/default?alt=rss" mlp eqd))))
 
+#+end_src
+** Magit
+#+begin_src emacs-lisp
+  (use-package magit)
 #+end_src
 * Org stuff!
 ** Org config
