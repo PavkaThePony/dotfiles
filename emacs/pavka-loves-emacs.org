@@ -179,8 +179,7 @@ useful asf
 #+begin_src emacs-lisp
   (use-package crux
     :bind
-    (("C-k" . crux-smart-kill-line)
-     ("C-<return>" . crux-smart-open-line)
+    (("C-<return>" . crux-smart-open-line)
      ("C-S-<return>" . crux-smart-open-line-above)
      ("C-c n" . crux-cleanup-buffer-or-region)
      ("C-c f" . crux-recentf-find-file)
