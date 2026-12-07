@@ -1,5 +1,5 @@
 #+TITLE: Pavka's GNU Emacs Configuration
-#+STARTUP: overview
+#+STARTUP: something
 Thanks to Richard for creating this thing,
 and everypony who has ever contributed to it!
 This is my personal config for this beautiful program.
@@ -259,7 +259,7 @@ It is snowing! When is Winter Wrap Up?
 #+begin_src emacs-lisp
   (keymap-global-set "C-x C-r" #'recentf-open)
   (keymap-global-set "C-c a" #'pavka/launch-app)
-  
+  (keymap-global-set "M-c" #'evil-mode)
 #+end_src
 
 * Emacs things I need
