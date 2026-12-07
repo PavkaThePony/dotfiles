@@ -40,12 +40,14 @@ enforcing utf-8 everywhere
 
   (global-display-line-numbers-mode 1)
   (setq display-line-numbers-type 'relative)
-  
+
   (recentf-mode 1)
   (savehist-mode 1)
 
   (set-face-attribute 'default nil :height 160)
   (set-face-attribute 'mode-line nil :height 160)
+  (with-eval-after-load 'hl-line
+    (set-face-attribute 'hl-line nil :inherit nil :extend t))
 
   (windmove-default-keybindings 'meta) ; move from window to window using M-arrow keys
 
@@ -179,14 +181,14 @@ useful asf
 #+begin_src emacs-lisp
   (use-package crux
     :bind
-    (("C-<return>" . crux-smart-open-line)
+    (("C-k" . crux-smart-kill-line)
+     ("C-<return>" . crux-smart-open-line)
      ("C-S-<return>" . crux-smart-open-line-above)
      ("C-c n" . crux-cleanup-buffer-or-region)
      ("C-c f" . crux-recentf-find-file)
      ("C-c F" . crux-recentf-find-directory)
      ("C-S-j" . crux-top-join-line)
-     ("C-S-k" . crux-kill-whole-line)
-     ("C-<backspace>" . crux-kill-line-backwards)))
+     ("C-S-k" . crux-kill-whole-line)))
 #+end_src
 ** Games!
 How can one live without games?
