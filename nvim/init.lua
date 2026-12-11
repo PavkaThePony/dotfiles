@@ -38,6 +38,7 @@ vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 -- make sure i have signcolumn always on, so lsp won't indent my whole screen when it wants to show me an E or W or whatever symbol on the left when
 -- it finishes diagnostics
 vim.o.signcolumn = "yes"
+vim.o.winborder = "rounded"
 
 -- requiring other configuration files
 require("keymaps")
